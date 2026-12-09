@@ -1,0 +1,177 @@
+.orbit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.orbit-stage {
+  --size: min(88vw, 720px);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  contain: layout;
+}
+.orbit-stage::before {
+  content: "";
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 232, 255, 0.28) 0%,
+    rgba(0, 110, 255, 0.08) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.orbit-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--size) * 0.2);
+  height: calc(var(--size) * 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 30%, #e5fcff, #0e7490 55%, #06202b);
+  box-shadow: 0 0 40px rgba(56, 232, 255, 0.55);
+}
+.orbit-core span {
+  font-size: calc(var(--size) * 0.03);
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #fff;
+}
+.orbit-core small {
+  font-size: calc(var(--size) * 0.018);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #dffbff;
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--size) * var(--ring-size));
+  height: calc(var(--size) * var(--ring-size));
+  margin-left: calc(var(--size) * var(--ring-size) / -2);
+  margin-top: calc(var(--size) * var(--ring-size) / -2);
+  border: 1px dashed rgba(56, 232, 255, 0.28);
+  border-radius: 50%;
+  animation: orbitSpin var(--duration) linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+.orbit-reverse {
+  animation-name: orbitSpinReverse;
+}
+
+.orbit-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--angle)) translateX(calc(var(--size) * var(--ring-size) / 2))
+    rotate(calc(var(--angle) * -1));
+}
+
+.orbit-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  background: rgba(8, 14, 24, 0.92);
+  border: 1px solid rgba(56, 232, 255, 0.25);
+  border-radius: 40px;
+  translate: -50% -50%;
+  animation: orbitSpinReverse var(--duration) linear infinite;
+  animation-play-state: paused;
+  transition: border-color 0.3s, box-shadow 0.3s, scale 0.3s;
+}
+.orbit-reverse .orbit-chip {
+  animation-name: orbitSpin;
+}
+.orbit-chip svg {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--brand);
+}
+.orbit-chip:hover {
+  scale: 1.12;
+  border-color: var(--brand);
+  box-shadow: 0 0 22px -4px var(--brand);
+}
+
+.orbit-active .orbit-ring,
+.orbit-active .orbit-chip {
+  animation-play-state: running;
+}
+.orbit-stage:hover .orbit-ring,
+.orbit-stage:hover .orbit-chip {
+  animation-play-state: paused;
+}
+
+@keyframes orbitSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes orbitSpinReverse {
+  to {
+    rotate: -360deg;
+  }
+}
+
+.orbit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 40px;
+  margin-top: 40px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.orbit-legend b {
+  margin-right: 6px;
+  font-weight: 500;
+  color: var(--cyan);
+}
+
+@media (max-width: 900px) {
+  .orbit-stage {
+    --size: 72vw;
+    margin: 40px 0;
+  }
+  .orbit-chip {
+    gap: 4px;
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+  .orbit-chip svg {
+    font-size: 14px;
+  }
+  .orbit-legend {
+    margin-top: 0;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-chip {
+    animation: none;
+  }
+}

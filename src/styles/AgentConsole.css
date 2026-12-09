@@ -1,0 +1,88 @@
+/* Agent console */
+.console {
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(56, 232, 255, 0.06);
+}
+.console-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.console-bar p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--faint);
+}
+.console-state {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--amber);
+}
+.console-state.pass {
+  color: var(--green);
+}
+.console-body {
+  min-height: 292px;
+  margin: 0;
+  padding: 18px 18px 20px;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.95;
+}
+.console-body li {
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: lineIn 0.35s ease;
+}
+@keyframes lineIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+.trace-user {
+  color: var(--text);
+}
+.trace-plan {
+  color: var(--faint);
+}
+.trace-tool {
+  color: var(--cyan);
+}
+.trace-ok {
+  color: var(--muted);
+}
+.trace-eval {
+  color: var(--amber);
+}
+.trace-done {
+  color: var(--green);
+}
+.console-caret i {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  vertical-align: middle;
+  background: var(--cyan);
+  animation: caret 1s steps(1) infinite;
+}
+.console-progress {
+  height: 2px;
+  background: var(--line);
+}
+.console-progress div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--amber));
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+@media (max-width: 700px) {
+  .console-body {
+    min-height: 330px;
+    font-size: 12px;
+    padding: 14px;
+  }
+}

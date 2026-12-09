@@ -1,2 +1,14 @@
-# Personal_Portfolio
-Personal portfolio of Bharat Patidar, AI / LLM engineer. React + TypeScript + Vite with a talking 3D robot avatar (Three.js + Web Speech), an agent-run boot screen, a git-log style experience timeline and a ⌘K command palette. All content lives in one data file.
+# Bharat Patidar · Portfolio
+
+Personal portfolio of Bharat Patidar, AI / LLM engineer. Original design and code.
+
+## Develop
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # type-check + production build to dist/
+```
+
+All site content (profile, experience, projects, stack, hero console lines) lives in
+`src/data.ts`, so most updates never touch a component.

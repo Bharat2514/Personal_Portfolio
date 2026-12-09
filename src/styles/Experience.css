@@ -1,0 +1,114 @@
+.gitlog {
+  overflow: hidden;
+}
+.gitlog-bar {
+  padding: 14px 22px;
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.gitlog-prompt {
+  color: var(--cyan);
+}
+.gitlog-list {
+  margin: 0;
+  padding: 26px 22px 18px;
+  list-style: none;
+}
+.commit {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px;
+}
+.commit-graph {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.commit-graph::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-strong);
+}
+.commit:first-child .commit-graph::before {
+  top: 8px;
+}
+.commit-root .commit-graph::before {
+  bottom: auto;
+  height: 10px;
+}
+.commit-node {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--bg-raised);
+  border: 2px solid var(--line-strong);
+}
+.commit-head .commit-node {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 0 5px rgba(56, 232, 255, 0.15), 0 0 18px rgba(56, 232, 255, 0.6);
+}
+.commit-body {
+  padding-bottom: 36px;
+}
+.commit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--faint);
+}
+.commit-hash {
+  color: var(--amber);
+}
+.commit-ref {
+  padding: 1px 9px;
+  color: var(--cyan);
+  border: 1px solid rgba(56, 232, 255, 0.4);
+  border-radius: 20px;
+}
+.commit-when {
+  margin-left: auto;
+}
+.commit h3 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.commit h3 span {
+  color: var(--cyan);
+}
+.commit-text {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+}
+.commit-root .commit-meta {
+  margin: 2px 0 0;
+}
+
+@media (max-width: 700px) {
+  .gitlog-bar,
+  .gitlog-list {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .commit {
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+  }
+  .commit-when {
+    margin-left: 0;
+    width: 100%;
+  }
+}

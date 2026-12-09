@@ -1,0 +1,164 @@
+/* Boot trace loader: a full-screen agent run that resolves against real load events. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: var(--bg);
+  background-image: linear-gradient(rgba(56, 232, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 232, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+  will-change: transform;
+}
+.boot-exit {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.boot-term {
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(56, 232, 255, 0.06);
+  animation: bootIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes bootIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.boot-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.boot-bar p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--faint);
+}
+.boot-state {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--amber);
+}
+.boot-state.pass {
+  color: var(--green);
+}
+.boot-body {
+  min-height: 236px;
+  margin: 0;
+  padding: 18px 18px 20px;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.95;
+}
+.boot-body li {
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: bootLineIn 0.35s ease;
+}
+@keyframes bootLineIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+/* Pending tool call: trailing blinking ellipsis until it settles. */
+.boot-body li.is-run::after {
+  content: " …";
+  color: var(--faint);
+  animation: caret 1s steps(1) infinite;
+}
+.boot-user {
+  color: var(--text);
+}
+.boot-plan {
+  color: var(--faint);
+}
+.boot-tool {
+  color: var(--cyan);
+}
+.boot-eval {
+  color: var(--amber);
+}
+.boot-done {
+  color: var(--green);
+}
+.boot-body .is-warn {
+  color: var(--amber);
+}
+.boot-ms {
+  color: var(--faint);
+  white-space: nowrap;
+}
+.boot-caret i {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  vertical-align: middle;
+  background: var(--cyan);
+  animation: caret 1s steps(1) infinite;
+}
+.boot-progress {
+  height: 2px;
+  background: var(--line);
+}
+.boot-progress div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--amber));
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.boot-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--faint);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.boot-skip:hover,
+.boot-skip:focus-visible {
+  color: var(--cyan);
+  border-color: var(--line-strong);
+  outline: none;
+}
+
+@media (max-width: 700px) {
+  .boot {
+    padding: 16px;
+  }
+  .boot-body {
+    min-height: 250px;
+    font-size: 12px;
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot {
+    transition: opacity 0.3s ease;
+  }
+  .boot-exit {
+    transform: none;
+    opacity: 0;
+  }
+  .boot-term,
+  .boot-body li {
+    animation: none;
+  }
+  .boot-body li.is-run::after,
+  .boot-caret i {
+    animation: none;
+  }
+}

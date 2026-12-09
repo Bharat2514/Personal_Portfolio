@@ -1,0 +1,147 @@
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 14vh 16px 16px;
+  background: rgba(2, 3, 7, 0.7);
+  backdrop-filter: blur(6px);
+  animation: paletteFade 0.18s ease;
+}
+.palette {
+  width: 100%;
+  max-width: 580px;
+  overflow: hidden;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 232, 255, 0.06);
+  animation: paletteIn 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes paletteFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes paletteIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+.palette-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.palette-input > span {
+  color: var(--cyan);
+}
+.palette-input input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+.palette-input input::placeholder {
+  color: var(--faint);
+}
+.palette kbd,
+.palette-foot span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--faint);
+}
+.palette kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+}
+.palette-list {
+  max-height: 340px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+.palette-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.palette-list li small {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.palette-list li.selected {
+  background: var(--cyan-soft);
+}
+.palette-icon {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+.palette-go {
+  flex-shrink: 0;
+  opacity: 0;
+  color: var(--cyan);
+}
+.palette-list li.selected .palette-icon,
+.palette-list li.selected .palette-go {
+  color: var(--cyan);
+  opacity: 1;
+}
+.palette-list li.palette-empty {
+  cursor: default;
+  color: var(--faint);
+  font-size: 13px;
+}
+.palette-foot {
+  display: flex;
+  gap: 18px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+}
+.palette-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 110;
+  padding: 10px 18px;
+  font-size: 13px;
+  color: var(--bg);
+  background: var(--cyan);
+  border-radius: 30px;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.palette-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 700px) {
+  .palette-list li small {
+    display: none;
+  }
+  .palette-foot {
+    display: none;
+  }
+}
